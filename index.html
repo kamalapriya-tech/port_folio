@@ -1,0 +1,595 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kp | Portfolio</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  background: #0d1117;
+  color: #e6edf3;
+  scroll-behavior: smooth;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+h1, h2, h3 {
+  font-weight: 600;
+}
+header {
+  background: rgba(13, 17, 23, 0.95);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  animation: slideDown 1s ease;
+}
+@keyframes slideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: auto;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+nav h1 {
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  color: #58a6ff;
+}
+.nav-links a {
+  margin-left: 20px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.nav-links a:hover {
+  background: #238636;
+  color: #fff;
+}
+#hero {
+  background: linear-gradient(120deg, #0d1117, #161b22, #0d1117);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+  color: #fff;
+  text-align: center;
+  padding: 120px 20px;
+}
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+#hero h1 {
+  font-size: 2.8rem;
+  animation: fadeIn 2s ease;
+}
+#hero p {
+  margin: 15px 0 30px;
+  font-size: 1.1rem;
+  color: #c9d1d9;
+  animation: fadeIn 2.5s ease;
+}
+.btn {
+  display: inline-block;
+  background: #238636;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+.btn:hover {
+  transform: scale(1.05);
+  background: #2ea043;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+section {
+  padding: 60px 20px;
+  animation: fadeUp 1.2s ease;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+section h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #58a6ff;
+  font-size: 2rem;
+}
+#about p {
+  max-width: 700px;
+  margin: 20px auto;
+  text-align: center;
+  font-size: 1.05rem;
+}
+.skills {
+  max-width: 700px;
+  margin: 30px auto;
+}
+.skill {
+  margin: 15px 0;
+}
+.skill-name {
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+.skill-bar {
+  height: 14px;
+  background: #21262d;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.skill-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #238636, #2ea043);
+  border-radius: 7px;
+  transition: width 1.5s ease;
+}
+.experience {
+  max-width: 800px;
+  margin: 30px auto;
+}
+.exp-item {
+  background: #161b22;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  margin-bottom: 20px;
+}
+.exp-item h3 {
+  color: #58a6ff;
+  margin-bottom: 8px;
+}
+.exp-item p {
+  color: #c9d1d9;
+  font-size: 0.95rem;
+}
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+.project-card {
+  background: #161b22;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  text-align: center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+}
+.project-card h3 {
+  margin-bottom: 10px;
+  color: #58a6ff;
+}
+.project-card p {
+  font-size: 0.95rem;
+  color: #c9d1d9;
+}
+/* Contact section */
+#contact p {
+  text-align: center;
+  margin: 10px 0;
+  font-size: 1rem;
+}
+#contact a {
+  color: #58a6ff;
+}
+#contact a:hover {
+  text-decoration: underline;
+}
+/* Footer */
+footer {
+  background: #0d1117;
+  color: #8b949e;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+@media(max-width:700px){
+  nav { flex-direction: column; }
+  .nav-links { margin-top: 10px; }
+  .nav-links a { display: inline-block; margin: 6px; }
+}
+img {
+  width: 150px;         
+  height: 200px;         
+  border-radius: 20px;    
+  object-fit: cover;      
+  border: 4px solid #ffffff; 
+  margin-top: 20px;       
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5); 
+  transition: transform 0.3s ease;
+}
+
+img:hover {
+  transform: scale(1.05); 
+}
+#feedback form {
+  background: #161b22;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+
+#feedback label {
+  display: block;
+  text-align: left;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #c9d1d9;
+}
+
+#feedback input,
+#feedback textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #30363d;
+  background: #0d1117;
+  color: #e6edf3;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+#feedback input::placeholder,
+#feedback textarea::placeholder {
+  color: #8b949e;
+}
+
+#feedback input:focus,
+#feedback textarea:focus {
+  border-color: #58a6ff;
+  box-shadow: 0 0 0 3px rgba(88,166,255,0.2);
+}
+
+#feedback textarea {
+  resize: none;
+}
+
+#feedback input[type="submit"] {
+  margin-top: 10px;
+  width: 100%;
+  cursor: pointer;
+}
+/* Achievement section */
+#achievements ul {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 0;
+  list-style: none;
+}
+
+#achievements li {
+  background: #161b22;
+  margin: 10px 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border-left: 4px solid #238636;
+  color: #c9d1d9;
+  font-size: 0.95rem;
+}
+/* Education section */
+#education table {
+  max-width: 700px;
+  margin: 20px auto;
+  border-collapse: collapse;
+  background: #161b22;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#education th {
+  background: #0d1117;
+  color: #58a6ff;
+  padding: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+#education td {
+  padding: 12px;
+  color: #c9d1d9;
+  text-align: center;
+  border-top: 1px solid #30363d;
+}
+
+#education tr:hover {
+  background: #21262d;
+}
+/* Hamburger menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.hamburger span {
+  height: 3px;
+  width: 25px;
+  background: #e6edf3;
+  margin: 4px 0;
+  border-radius: 5px;
+}
+
+@media(max-width:700px){
+  nav {
+    flex-direction: column;
+  }
+
+  .hamburger {
+    display: flex;
+    align-self: flex-end;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: #0d1117;
+    margin-top: 10px;
+    border-radius: 10px;
+  }
+
+  .nav-links a {
+    display: block;
+    margin: 6px 0;
+    text-align: center;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
+
+
+</style>
+</head>
+<body>
+<!-- Header -->
+<header>
+  <div class="container">
+    <nav>
+      <h1>Kamalapriya KU</h1>
+      <div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+      <div class="nav-links">
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section id="hero">
+  <h1>Hello, I'm Kamalapriya KU</h1>
+  <img src="profile.jpeg" alt="Profile Image">
+
+  <p>Engineering Student • Aspiring Full Stack Developer</p>
+  <a href="#projects" class="btn">View My Work</a>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="container">
+    <h2>About Me</h2>
+    <p>I'm an engineering student passionate about web development, programming, and solving real-world problems with technology. I enjoy creating clean, responsive websites and learning modern tools to grow as a developer. And also intrested in UI design.</p>
+  </div>
+</section>
+<section id="education">
+  <div class="container">
+    <h2>Education</h2>
+    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+      <tr>
+        <th>Course</th>
+        <th>Institution</th>
+        <th>Year</th>
+      </tr>
+      <tr>
+        <td>B.E</td>
+        <td>Agni College Of Technology</td>
+        <td>2023 – 2027</td>
+      </tr>
+      <tr>
+        <td>HSC</td>
+        <td>Ahobila Math Oriental Higher Sec School</td>
+        <td>2023</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="container">
+    <h2>My Skills</h2>
+    <div class="skills">
+      <div class="skill">
+        <div class="skill-name">Figma-Tool</div>
+        <div class="skill-bar"><div class="skill-fill" data-percent="92%"></div></div>
+      </div>
+      <div class="skill">
+        <div class="skill-name">HTML & CSS & Bootstrap</div>
+        <div class="skill-bar"><div class="skill-fill" data-percent="90%"></div></div>
+      </div>
+      <div class="skill">
+        <div class="skill-name">JavaScript</div>
+        <div class="skill-bar"><div class="skill-fill" data-percent="70%"></div></div>
+      </div>
+      <div class="skill">
+        <div class="skill-name">Java</div>
+        <div class="skill-bar"><div class="skill-fill" data-percent="65%"></div></div>
+      </div>
+      <div class="skill">
+        <div class="skill-name">C</div>
+        <div class="skill-bar"><div class="skill-fill" data-percent="60%"></div></div>
+      </div>
+      <div class="skill">
+        <div class="skill-name">Python</div>
+        <div class="skill-bar"><div class="skill-fill" data-percent="50%"></div></div>
+      </div>
+       
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="container">
+    <h2>Experience</h2>
+    <div class="experience">
+      <div class="exp-item">
+        <h3>Full Stack Intern</h3>
+        <p>Worked as a intern at Future Interns as Full Stack Development Intern.</p>
+      </div>
+      <div class="exp-item">
+        <h3>Digioptimized</h3>
+        <p>Worked as a intern at Digioptimized as Frontend Developer Intern.</p>
+      </div>
+      
+      <div class="exp-item">
+        <h3>Volunteer Work</h3>
+        <p>Co-coordinator in college Symposium and contributing to projects and team collaborations.</p>
+      </div>
+      
+    </div>
+  </div>
+</section>
+<section id="achievements">
+  <div class="container">
+    <h2>Certifications</h2>
+    <ul>
+      <li>Udemy java course</li>
+      <li>Simplilearn UI/UX course</li>
+      <li>NPTEL-Cloud computing</li>
+      <li>NPTEL-Software Testing</li>
+      <li>Skill Rack-SQL Basics</li>
+      <li>Simplilearn-Introduction to Prompt Engineering</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="container">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project-card">
+        <h3>Mini E-commerce Site</h3>
+        <p>A product filtering and cart system using HTML, CSS, and JS.</p>
+      </div>
+    
+      
+      <div class="project-card">
+        <h3>AI Chatbot - StudyBot</h3>
+        <p>Hackathon project with Hugging Face API integration and rule-based fallback.</p>
+      </div>
+      <div class="project-card">
+        <h3>Webserver using java socket</h3>
+        <p>Created a simple webserver using Java socket programming.</p>
+      </div>
+       <div class="project-card">
+        <h3>Food App</h3>
+        <p>Build a UI design of a simple Food App using Figma design tool.</p>
+      </div>
+      <div class="project-card">
+        <h3>Blockchain based traceability</h3>
+        <p>Blockchain-based traceability system for authenticating Ayurvedic herbs from farm to product using QR codes.</p>
+      </div>
+         <div class="project-card">
+        <h3>Automation Testing Framework</h3>
+        <p>BDD automation framework using Selenium, Cucumber, TestNG, and POM for login testing.</p>
+    </div>
+  </div>
+</section>
+<section id="feedback">
+  <div class="container">
+    <h2>Message Me</h2>
+    <form>
+      <label>Name:</label><br>
+      <input type="text" placeholder="Enter your name" required><br><br>
+
+      <label>Email:</label><br>
+      <input type="email" placeholder="Enter your email" required><br><br>
+
+      <label>Message:</label><br>
+      <textarea rows="4" placeholder="Your Message"></textarea><br><br>
+
+      <input type="submit" value="Submit" class="btn">
+    </form>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="container">
+    <h2>Contact Me</h2>
+    <p>Email: <a href="mailto:ku.kamalapriya@gmail.com">ku.kamalapriya@gmail.com</a></p>
+    <p>GitHub: <a href="https://github.com/kamalapriya-tech" target="_blank">https://github.com/kamalapriya-tech</a></p>
+    <p>LinkedIn: <a href="https://linkedin.com/in/kamalapriya-ku20050829" target="_blank">www.linkedin.com/in/kamalapriya-ku20050829</a></p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2026 Kamalapriya. All rights reserved.</p>
+</footer>
+
+<script>
+ 
+function toggleMenu() {
+  document.querySelector('.nav-links').classList.toggle('active');
+}
+// Animate skill bars when they appear
+const skills = document.querySelectorAll('.skill-fill');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const fill = entry.target;
+      fill.style.width = fill.getAttribute('data-percent');
+      observer.unobserve(fill);
+    }
+  });
+}, { threshold: 0.3 });
+skills.forEach(skill => observer.observe(skill));
+</script>
+</body>
+</html>
